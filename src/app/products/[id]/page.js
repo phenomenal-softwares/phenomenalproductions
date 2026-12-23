@@ -58,17 +58,6 @@ async function resolveStorageAsset(path) {
   return getDownloadURL(ref(storage, assetPath));
 }
 
-async function resolveReadMeAsset(path) {
-  if (typeof path !== "string" || !path.trim()) return null;
-
-  const assetPath = path.trim();
-  if (/^(https?:\/\/|data:)/i.test(assetPath) || /^\/readmes\//i.test(assetPath)) {
-    return assetPath;
-  }
-
-  return getDownloadURL(ref(storage, assetPath.replace(/^\/+/, "")));
-}
-
 async function loadProduct(productId) {
   const snapshot = await getDoc(doc(db, "products", productId));
   if (!snapshot.exists()) return null;
@@ -86,11 +75,10 @@ async function loadProduct(productId) {
     throw new Error(`Product ${productId} has an invalid gallery.`);
   }
 
-  const [imagePrimary, imagePhone, gallery, readMe] = await Promise.all([
+  const [imagePrimary, imagePhone, gallery] = await Promise.all([
     resolveStorageAsset(data.imagePrimary),
     resolveStorageAsset(data.imagePhone),
     Promise.all(galleryPaths.map(resolveStorageAsset)),
-    resolveReadMeAsset(data.readMe),
   ]);
 
   return {
@@ -99,7 +87,6 @@ async function loadProduct(productId) {
     imagePrimary,
     imagePhone,
     gallery: gallery.filter(Boolean),
-    readMe,
   };
 }
 

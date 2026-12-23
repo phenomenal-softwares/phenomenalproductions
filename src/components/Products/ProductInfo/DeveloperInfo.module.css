@@ -53,10 +53,12 @@
   overflow-x: auto;
 }
 
-.downloadBtn {
-  display: inline-block;
+.githubLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   padding: 0.6rem 1.2rem;
-  background: var(--warning);
+  background: var(--dark);
   color: #fff;
   border-radius: 8px;
   text-decoration: none;
@@ -64,8 +66,13 @@
   transition: background 0.2s ease;
 }
 
-.downloadBtn:hover {
+.githubLink:hover {
   background: color-mix(in srgb, var(--warning) 70%, var(--dark));
+}
+
+.githubLink:focus-visible {
+  outline: 3px solid var(--dark);
+  outline-offset: 3px;
 }
 
 @media (max-width: 640px) {
@@ -88,8 +95,9 @@
     padding: 0.75rem;
   }
 
-  .downloadBtn {
+  .githubLink {
     width: 100%;
+    justify-content: center;
     text-align: center;
   }
 }

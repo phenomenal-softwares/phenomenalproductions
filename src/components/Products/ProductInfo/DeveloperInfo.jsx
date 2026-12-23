@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { FaGithub } from "react-icons/fa";
 import styles from "./DeveloperInfo.module.css";
 
 const developerFields = [
@@ -22,9 +23,10 @@ function formatValue(value) {
 
 function DeveloperInfo({ product, onReady }) {
   const developerInfo = product.developerInfo ?? {};
-  const readMeUrl = product.readMe?.startsWith("/")
-    ? product.readMe
-    : `/api/readme?url=${encodeURIComponent(product.readMe)}`;
+  const hasReadMe = typeof product.readMe === "string" && product.readMe.trim();
+  const readMeUrl = hasReadMe
+    ? product.readMe.trim()
+    : "https://github.com/phenomenal-softwares/";
 
   useEffect(() => {
     onReady?.();
@@ -65,15 +67,15 @@ info@phenomenalproductions.com.ng`}
         </code>
       </div>
 
-      {product.readMe && (
-        <a
-          href={readMeUrl}
-          download="README.md"
-          className={styles.downloadBtn}
-        >
-          Download README
-        </a>
-      )}
+      <a
+        href={readMeUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={styles.githubLink}
+      >
+        <span>View README</span>
+        <FaGithub aria-hidden="true" />
+      </a>
     </section>
   );
 }
